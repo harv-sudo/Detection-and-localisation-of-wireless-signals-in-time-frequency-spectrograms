@@ -1,0 +1,184 @@
+{
+  "torch_version": "2.12.0+rocm7.14.0",
+  "hip_version": "7.14.60850",
+  "threads": 4,
+  "dtype": "float32",
+  "input_shape_per_image": [
+    1,
+    50,
+    100
+  ],
+  "memory_format": "contiguous",
+  "warmup_per_round": 30,
+  "iterations_per_round": 100,
+  "rounds": 3,
+  "timing": "Synchronized host-wall time per forward batch, excluding data transfer and thresholding.",
+  "macs": "Convolution multiply-accumulates only; excludes pooling, elementwise ops and memory traffic.",
+  "profiles": {
+    "cpu1": {
+      "device": "cpu",
+      "device_name": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD",
+      "batch_size": 1,
+      "variants": {
+        "evidence": {
+          "checkpoint_sha256": "46b83584f4bb89f0ad82809f80792fe8607e5d64a522a6ed8c8a074ef50ffe12",
+          "parameters": 37347,
+          "convolution_macs_per_image": 38810400,
+          "round_medians_ms": [
+            2.36455,
+            2.6023,
+            2.60175
+          ],
+          "median_batch_ms": 2.54705,
+          "p95_batch_ms": 3.6261
+        },
+        "no_evidence": {
+          "checkpoint_sha256": "992d06bd4d97a5d8cf33faee20350b594ff6122f200fd318c84d62b66945f5a3",
+          "parameters": 36483,
+          "convolution_macs_per_image": 34490400,
+          "round_medians_ms": [
+            2.43785,
+            2.5942,
+            2.5500499999999997
+          ],
+          "median_batch_ms": 2.5637499999999998,
+          "p95_batch_ms": 3.5278
+        },
+        "no_refinement": {
+          "checkpoint_sha256": "ca98dd7f6a86f3408dc9fec6135decbcdbe09c545bd9eea7e17d30e209b70468",
+          "parameters": 36801,
+          "convolution_macs_per_image": 33609600,
+          "round_medians_ms": [
+            1.8326,
+            1.7072,
+            1.851
+          ],
+          "median_batch_ms": 1.8027000000000002,
+          "p95_batch_ms": 2.6033
+        },
+        "neither": {
+          "checkpoint_sha256": "f44fdf65ecbff4239cbf60ee86fd0e41df43c0d0a628bf90f9ed33b443caca2d",
+          "parameters": 35937,
+          "convolution_macs_per_image": 29289600,
+          "round_medians_ms": [
+            2.0059500000000003,
+            1.7814999999999999,
+            1.8565
+          ],
+          "median_batch_ms": 1.85885,
+          "p95_batch_ms": 2.6864
+        }
+      }
+    },
+    "gpu1": {
+      "device": "cuda",
+      "device_name": "AMD Radeon RX 9070 XT",
+      "batch_size": 1,
+      "variants": {
+        "evidence": {
+          "checkpoint_sha256": "46b83584f4bb89f0ad82809f80792fe8607e5d64a522a6ed8c8a074ef50ffe12",
+          "parameters": 37347,
+          "convolution_macs_per_image": 38810400,
+          "round_medians_ms": [
+            3.15405,
+            3.3832000000000004,
+            3.1237
+          ],
+          "median_batch_ms": 3.1759500000000003,
+          "p95_batch_ms": 4.7281
+        },
+        "no_evidence": {
+          "checkpoint_sha256": "992d06bd4d97a5d8cf33faee20350b594ff6122f200fd318c84d62b66945f5a3",
+          "parameters": 36483,
+          "convolution_macs_per_image": 34490400,
+          "round_medians_ms": [
+            3.08505,
+            3.2089499999999997,
+            3.12555
+          ],
+          "median_batch_ms": 3.1371,
+          "p95_batch_ms": 4.2889
+        },
+        "no_refinement": {
+          "checkpoint_sha256": "ca98dd7f6a86f3408dc9fec6135decbcdbe09c545bd9eea7e17d30e209b70468",
+          "parameters": 36801,
+          "convolution_macs_per_image": 33609600,
+          "round_medians_ms": [
+            2.26245,
+            1.9971,
+            2.2496
+          ],
+          "median_batch_ms": 2.20295,
+          "p95_batch_ms": 3.3138
+        },
+        "neither": {
+          "checkpoint_sha256": "f44fdf65ecbff4239cbf60ee86fd0e41df43c0d0a628bf90f9ed33b443caca2d",
+          "parameters": 35937,
+          "convolution_macs_per_image": 29289600,
+          "round_medians_ms": [
+            2.16065,
+            2.0565499999999997,
+            2.1498
+          ],
+          "median_batch_ms": 2.1309500000000003,
+          "p95_batch_ms": 3.2058
+        }
+      }
+    },
+    "gpu64": {
+      "device": "cuda",
+      "device_name": "AMD Radeon RX 9070 XT",
+      "batch_size": 64,
+      "variants": {
+        "evidence": {
+          "checkpoint_sha256": "46b83584f4bb89f0ad82809f80792fe8607e5d64a522a6ed8c8a074ef50ffe12",
+          "parameters": 37347,
+          "convolution_macs_per_image": 38810400,
+          "round_medians_ms": [
+            15.14135,
+            14.379950000000001,
+            14.312100000000001
+          ],
+          "median_batch_ms": 14.4387,
+          "p95_batch_ms": 16.3938
+        },
+        "no_evidence": {
+          "checkpoint_sha256": "992d06bd4d97a5d8cf33faee20350b594ff6122f200fd318c84d62b66945f5a3",
+          "parameters": 36483,
+          "convolution_macs_per_image": 34490400,
+          "round_medians_ms": [
+            14.93445,
+            15.30495,
+            14.367249999999999
+          ],
+          "median_batch_ms": 14.91975,
+          "p95_batch_ms": 17.2188
+        },
+        "no_refinement": {
+          "checkpoint_sha256": "ca98dd7f6a86f3408dc9fec6135decbcdbe09c545bd9eea7e17d30e209b70468",
+          "parameters": 36801,
+          "convolution_macs_per_image": 33609600,
+          "round_medians_ms": [
+            12.281600000000001,
+            12.2116,
+            11.97465
+          ],
+          "median_batch_ms": 12.157399999999999,
+          "p95_batch_ms": 14.3217
+        },
+        "neither": {
+          "checkpoint_sha256": "f44fdf65ecbff4239cbf60ee86fd0e41df43c0d0a628bf90f9ed33b443caca2d",
+          "parameters": 35937,
+          "convolution_macs_per_image": 29289600,
+          "round_medians_ms": [
+            11.736650000000001,
+            11.6343,
+            11.389700000000001
+          ],
+          "median_batch_ms": 11.60515,
+          "p95_batch_ms": 13.8763
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "torch_version": "2.12.0+rocm7.14.0",
+  "hip_version": "7.14.60850",
+  "threads": 4,
+  "dtype": "float32",
+  "input_shape_per_image": [
+    1,
+    50,
+    100
+  ],
+  "memory_format": "contiguous",
+  "warmup_per_round": 30,
+  "iterations_per_round": 100,
+  "rounds": 3,
+  "timing": "Synchronized host-wall time per forward batch, excluding transfers, thresholding and box decoding.",
+  "macs": "Layer multiply-accumulates exclude pooling, elementwise operations and memory traffic.",
+  "native_batchnorm_on_rocm_gpu": true,
+  "profiles": {
+    "cpu1": {
+      "device": "cpu",
+      "device_name": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD",
+      "batch_size": 1,
+      "variants": {
+        "unet": {
+          "checkpoint_sha256": "125283a1b0daf2b2591896fa71951dee9fa93ceb82b4567c2f0711653a7edf92",
+          "parameters": 1926433,
+          "convolution_macs_per_image": 685554176,
+          "round_medians_ms": [
+            10.26895,
+            10.4639,
+            10.4139
+          ],
+          "linear_macs_per_image": 0,
+          "median_batch_ms": 10.3779,
+          "p95_batch_ms": 12.0067
+        },
+        "fast_unet": {
+          "checkpoint_sha256": "04edd5799b23b6cc704895e0089bac6a0690384b0819d9b5a493777c10f445c5",
+          "parameters": 120681,
+          "convolution_macs_per_image": 43147136,
+          "round_medians_ms": [
+            50.378299999999996,
+            68.80845,
+            65.2051
+          ],
+          "linear_macs_per_image": 0,
+          "median_batch_ms": 64.0147,
+          "p95_batch_ms": 137.9123
+        }
+      }
+    },
+    "gpu1": {
+      "device": "cuda",
+      "device_name": "AMD Radeon RX 9070 XT",
+      "batch_size": 1,
+      "variants": {
+        "unet": {
+          "checkpoint_sha256": "125283a1b0daf2b2591896fa71951dee9fa93ceb82b4567c2f0711653a7edf92",
+          "parameters": 1926433,
+          "convolution_macs_per_image": 685554176,
+          "round_medians_ms": [
+            1.88125,
+            1.83495,
+            1.89935
+          ],
+          "linear_macs_per_image": 0,
+          "median_batch_ms": 1.8739,
+          "p95_batch_ms": 2.2092
+        },
+        "fast_unet": {
+          "checkpoint_sha256": "04edd5799b23b6cc704895e0089bac6a0690384b0819d9b5a493777c10f445c5",
+          "parameters": 120681,
+          "convolution_macs_per_image": 43147136,
+          "round_medians_ms": [
+            1.19165,
+            1.2209500000000002,
+            1.13335
+          ],
+          "linear_macs_per_image": 0,
+          "median_batch_ms": 1.19455,
+          "p95_batch_ms": 1.3126
+        }
+      }
+    },
+    "gpu64": {
+      "device": "cuda",
+      "device_name": "AMD Radeon RX 9070 XT",
+      "batch_size": 64,
+      "variants": {
+        "unet": {
+          "checkpoint_sha256": "125283a1b0daf2b2591896fa71951dee9fa93ceb82b4567c2f0711653a7edf92",
+          "parameters": 1926433,
+          "convolution_macs_per_image": 685554176,
+          "round_medians_ms": [
+            8.55845,
+            8.50205,
+            8.50835
+          ],
+          "linear_macs_per_image": 0,
+          "median_batch_ms": 8.527650000000001,
+          "p95_batch_ms": 8.696
+        },
+        "fast_unet": {
+          "checkpoint_sha256": "04edd5799b23b6cc704895e0089bac6a0690384b0819d9b5a493777c10f445c5",
+          "parameters": 120681,
+          "convolution_macs_per_image": 43147136,
+          "round_medians_ms": [
+            2.6170999999999998,
+            2.57285,
+            2.5345
+          ],
+          "linear_macs_per_image": 0,
+          "median_batch_ms": 2.57105,
+          "p95_batch_ms": 2.8066
+        }
+      }
+    },
+    "cpu1_prepared": {
+      "device": "cpu",
+      "device_name": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD",
+      "batch_size": 1,
+      "variants": {
+        "unet": {
+          "checkpoint_sha256": "125283a1b0daf2b2591896fa71951dee9fa93ceb82b4567c2f0711653a7edf92",
+          "parameters": 1926433,
+          "convolution_macs_per_image": 685554176,
+          "round_medians_ms": [
+            1.98915,
+            1.9646499999999998,
+            1.9625
+          ],
+          "linear_macs_per_image": 0,
+          "prepared_max_abs_error_on_timing_input": 5.7220458984375e-06,
+          "median_batch_ms": 1.97,
+          "p95_batch_ms": 2.3254
+        },
+        "fast_unet": {
+          "checkpoint_sha256": "04edd5799b23b6cc704895e0089bac6a0690384b0819d9b5a493777c10f445c5",
+          "parameters": 120681,
+          "convolution_macs_per_image": 43147136,
+          "round_medians_ms": [
+            0.7965,
+            0.75225,
+            0.7504
+          ],
+          "linear_macs_per_image": 0,
+          "prepared_max_abs_error_on_timing_input": 1.33514404296875e-05,
+          "median_batch_ms": 0.7547,
+          "p95_batch_ms": 1.0221
+        }
+      },
+      "cpu_preparation": "UNet.inference.prepare_cpu; graph built before timed forwards",
+      "output_comparison": "torch.testing.assert_close vs eager with rtol=1e-4 and atol=1e-4 on timing input"
+    }
+  }
+}
